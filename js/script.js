@@ -354,24 +354,99 @@ window.addEventListener("load", () => {
    CURSOR EFFECT
    ========================================================= */
 
-const cursor =
-    document.createElement("div");
+/* =========================================================
+   UNIQUE MAGNETIC CURSOR
+   ========================================================= */
 
-cursor.classList.add("custom-cursor");
+const cursorDot = document.createElement("div");
+const cursorRing = document.createElement("div");
 
-document.body.appendChild(cursor);
+cursorDot.className = "cursor-dot";
+cursorRing.className = "cursor-ring";
+
+document.body.appendChild(cursorDot);
+document.body.appendChild(cursorRing);
 
 
-document.addEventListener("mousemove", event => {
+let mouseX = 0;
+let mouseY = 0;
 
-    cursor.style.left =
-        `${event.clientX}px`;
+let ringX = 0;
+let ringY = 0;
 
-    cursor.style.top =
-        `${event.clientY}px`;
+
+/* Mouse position */
+
+document.addEventListener("mousemove", (e) => {
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursorDot.style.left = `${mouseX}px`;
+    cursorDot.style.top = `${mouseY}px`;
 
 });
 
+
+/* Smooth ring movement */
+
+function animateCursor() {
+
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+
+    cursorRing.style.left = `${ringX}px`;
+    cursorRing.style.top = `${ringY}px`;
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+
+/* Interactive elements */
+
+const cursorTargets = document.querySelectorAll(
+    "a, button, .skill-card, .project-item, .resume-download-btn"
+);
+
+
+cursorTargets.forEach((element) => {
+
+    element.addEventListener("mouseenter", () => {
+
+        cursorRing.classList.add("cursor-active");
+        cursorDot.classList.add("dot-active");
+
+    });
+
+
+    element.addEventListener("mouseleave", () => {
+
+        cursorRing.classList.remove("cursor-active");
+        cursorDot.classList.remove("dot-active");
+
+    });
+
+});
+
+
+/* Cursor hidden when leaving website */
+
+document.addEventListener("mouseleave", () => {
+
+    cursorDot.style.opacity = "0";
+    cursorRing.style.opacity = "0";
+
+});
+
+
+document.addEventListener("mouseenter", () => {
+
+    cursorDot.style.opacity = "1";
+    cursorRing.style.opacity = "1";
+
+});
 
 /* Cursor hover effect */
 
